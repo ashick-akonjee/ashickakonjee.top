@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashick Akonjee | AI Commercials, 2D AI Animation &amp; Long-form Content</title>
+  <meta name="description" content="AI commercial and TVC creator in Dhaka, Bangladesh. Ashick Akonjee makes AI TV commercials, product ads, 2D AI animation, medical explainer videos and long-form YouTube and podcast content for brands like Banglalink, Glitter and Kidstar.">
+  <meta name="theme-color" content="#0e0c0b">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Link preview on WhatsApp, LinkedIn, Facebook, X.
+       After publishing, change og:image / og:url to your full live address,
+       e.g. https://ashickakonjee.com/assets/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashick Akonjee | AI Commercials, 2D AI Animation &amp; Long-form Content">
+  <meta property="og:description" content="AI commercials, TVCs, 2D AI animation and long-form content, made with generative AI in Dhaka. Have a look at my work.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ashick Akonjee portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a href="#top" class="logo" data-bind="name">Ashick Akonjee</a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#commercials">AI Commercials</a>
+        <a href="#animation">2D AI Animation</a>
+        <a href="#longform">Long-form</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="socials" data-socials></div>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__media media" data-label="">
+        <svg class="ph-silhouette" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs><linearGradient id="phg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3836"/><stop offset="1" stop-color="#121110"/></linearGradient></defs>
+          <path fill="url(#phg)" d="M200 92c-40 0-66 30-66 74 0 30 12 58 30 74v34c-62 10-120 40-138 96-12 38-16 90-16 130h380c0-40-4-92-16-130-18-56-76-86-138-96v-34c18-16 30-44 30-74 0-44-26-74-66-74z"/>
+        </svg>
+        <img src="assets/hero.webp" width="1158" height="1359" alt="Ashick Akonjee, AI commercial and TVC creator" fetchpriority="high" onerror="this.parentNode.classList.add('is-empty')">
+      </div>
+
+      <div class="hero__title">
+        <div class="hero__word" aria-hidden="true"><span>PORTF</span><span>OLIO</span></div>
+        <h1 class="hero__sign"><span data-bind="name">Ashick Akonjee</span><span class="sr-only">: AI Commercials, 2D AI Animation &amp; Long-form Content</span></h1>
+        <p class="hero__sub" data-bind="role">ai commercials | 2D ai animation | long-form content</p>
+        <button class="pill hero__reel" data-video-key="showreel" data-orient="h">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Watch showreel
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ CLIENT BRANDS ============ -->
+    <section class="clients" aria-label="Brands I've delivered for">
+      <div class="wrap clients__in">
+        <p class="clients__label">Brands I've <br>delivered for</p>
+        <div class="clients__marquee">
+          <div class="clients__track">
+            <ul class="clients__list" id="clients"></ul>
+            <ul class="clients__list" id="clientsClone" aria-hidden="true"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <div class="about__grid">
+          <div class="about__head">
+            <p class="about__kicker reveal" data-bind="headline"></p>
+            <h2 class="display reveal">About the<br>Creator</h2>
+          </div>
+
+          <div class="about__text">
+            <div class="about__copy reveal" id="aboutCopy"></div>
+            <dl class="facts reveal" id="facts"></dl>
+          </div>
+        </div>
+
+        <div class="tools reveal">
+          <span class="tools__label">Toolkit</span>
+          <ul id="tools"></ul>
+        </div>
+      </div>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </section>
+
+    <!-- ============ AI COMMERCIALS (case first, then the TVC rows) ============ -->
+    <section class="section section--grey" id="commercials">
+      <div class="wrap">
+        <div class="sec-head sec-head--right reveal"><h2 class="display">AI<br>commercials</h2></div>
+        <div class="cases" id="cases"></div>
+        <div class="groups-after-cases" id="tvcGroups"></div>
+      </div>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </section>
+
+    <!-- ============ 2D AI ANIMATION ============ -->
+    <section class="section" id="animation">
+      <div class="wrap">
+        <div class="sec-head reveal"><h2 class="display">2D AI<br>animation</h2></div>
+        <div id="animationGroups"></div>
+      </div>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </section>
+
+    <!-- ============ LONG-FORM ============ -->
+    <section class="section section--grey" id="longform">
+      <div class="wrap">
+        <div class="sec-head sec-head--right reveal"><h2 class="display">Long-form<br>productions</h2></div>
+        <div class="banner reveal" id="banner">
+          <div class="banner__slides"></div>
+          <button class="round-btn banner__prev" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="round-btn banner__next" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+          <div class="banner__dots"></div>
+        </div>
+      </div>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="sec-head sec-head--stack reveal">
+          <h2 class="display">How I<br>work</h2>
+          <p class="sec-intro" data-bind="processIntro"></p>
+        </div>
+        <div class="process" id="processList"></div>
+        <p class="process__note reveal" data-bind="processNote"></p>
+      </div>
+      <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--grey contact" id="contact">
+      <div class="wrap">
+        <p class="contact__kicker reveal">Have a product, a story or a campaign?</p>
+        <h2 class="display contact__title reveal">Let's make it<br><em>cinematic.</em></h2>
+        <div class="contact__actions reveal">
+          <a class="btn btn--dark" data-email-link href="#">
+            <span data-bind="email">hello@yourname.com</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn--wa" data-whatsapp-link href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+            <span class="btn__icon" data-wa-icon></span>
+            <span>WhatsApp</span>
+            <span class="btn__sub" data-whatsapp-number></span>
+          </a>
+        </div>
+        <p class="contact__loc reveal">Based in <span data-bind="location">Dhaka, Bangladesh</span> · working with brands worldwide</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <a href="#top" class="logo" data-bind="name">Ashick Akonjee</a>
+      <nav class="nav__links footer__links">
+        <a href="#about">About</a>
+        <a href="#commercials">AI Commercials</a>
+        <a href="#animation">2D AI Animation</a>
+        <a href="#longform">Long-form</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="socials" data-socials></div>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> <span data-bind="name">Ashick Akonjee</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- ============ FLOATING CONTACT (switches email ⇄ WhatsApp every 3s) ============ -->
+  <a class="cfloat" id="cfloat" href="#" aria-label="Send me an email">
+    <span class="cfloat__icons">
+      <span class="cfloat__icon cfloat__icon--mail" data-cf-mail></span>
+      <span class="cfloat__icon cfloat__icon--wa" data-cf-wa></span>
+    </span>
+    <span class="cfloat__label">Email me</span>
+  </a>
+
+  <!-- ============ CONTACT FORM POPUP ============ -->
+  <div class="cmodal" id="cmodal" aria-hidden="true">
+    <div class="cmodal__panel" role="dialog" aria-modal="true" aria-labelledby="cmodalTitle" tabindex="-1">
+      <button class="cmodal__close" type="button" aria-label="Close">&times;</button>
+
+      <div class="cmodal__body">
+        <p class="cmodal__kicker">Have a project in mind?</p>
+        <h2 class="cmodal__title" id="cmodalTitle">Send me a <em>message</em></h2>
+        <form class="cform" id="cform" novalidate>
+          <input type="checkbox" name="botcheck" class="cform__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="cform__row">
+            <label class="cform__field"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="cform__field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label class="cform__field"><span>Message</span><textarea name="message" rows="5" required placeholder="Tell me about your product, story or campaign…"></textarea></label>
+          <div class="cform__foot">
+            <button class="btn btn--dark cform__send" type="submit">
+              <span>Send message</span>
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </button>
+            <p class="cform__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="cmodal__done" hidden>
+        <span class="cmodal__check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2 class="cmodal__title">Thank you<span data-done-name></span>!</h2>
+        <p>Your message has been sent. I'll get back to you soon.</p>
+        <button class="btn cmodal__ok" type="button">Close</button>
+      </div>
+
+      <div class="cmodal__alt">
+        <span>Or email me directly</span>
+        <a data-email-direct href="#"></a>
+        <button class="cmodal__copy" type="button">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIDEO LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Close video">&times;</button>
+    <div class="lightbox__frame"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
