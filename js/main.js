@@ -37,7 +37,9 @@
 
   /* ---------- simple bindings ---------- */
   $$("[data-bind]").forEach((el) => { if (D[el.dataset.bind]) el.textContent = D[el.dataset.bind]; });
-  if (D.name) document.title = `${D.name} | AI Commercials, 2D AI Animation & Long-form Content`;
+  /* hero line: split at "|" so phones can break it cleanly between two services */
+  if (D.role) $("#heroRole").innerHTML = D.role.split("|").map((r) => `<span>${esc(r.trim())}</span>`).join('<i aria-hidden="true"> | </i>');
+  if (D.name) document.title = `${D.name} | AI Commercials | AI Medical Animation | AI Long Form Video`;
   $$("[data-email-link]").forEach((a) => (a.href = `mailto:${D.email || ""}`));
   /* WhatsApp click-to-chat: wa.me opens the app on phones, and on desktop
      offers the WhatsApp desktop app or WhatsApp Web. */
@@ -92,7 +94,7 @@
 
   /* ---------- AI TVC carousels ---------- */
   const vcard = (it) => `
-    <article class="vcard vcard--${it.format === "h" ? "h" : "v"}" data-video="${esc(it.video)}" data-orient="${it.format === "h" ? "h" : "v"}" tabindex="0" role="button" aria-label="Play ${esc(it.title)}">
+    <article class="vcard vcard--${it.format === "h" ? "h" : "v"}" data-video="${esc(it.video)}" data-mp4="${esc(it.mp4)}" data-poster="${esc(it.thumb)}" data-orient="${it.format === "h" ? "h" : "v"}" tabindex="0" role="button" aria-label="Play ${esc(it.title)}">
       ${media(it.thumb, it.title, it.hue, it.preview)}
       <span class="play">${ICONS.play}</span>
       <div class="vcard__info"><span class="vcard__tag">${esc(it.tag)}</span><h4>${esc(it.title)}</h4></div>
@@ -110,8 +112,8 @@
 
   $("#tvcGroups").innerHTML = carouselRows(D.tvc);
 
-  /* 2D AI animation uses the same rows; drop the section (and its menu links) when empty */
-  if ((D.animation || []).some((g) => g.items && g.items.length)) {
+  /* AI medical animation uses the same rows; drop the section (and its menu links) when empty */
+  if ((D.medical || []).length || (D.animation || []).some((g) => g.items && g.items.length)) {
     $("#animationGroups").innerHTML = carouselRows(D.animation);
   } else {
     $("#animation")?.remove();
@@ -142,13 +144,13 @@
   });
 
   /* ---------- commercial cases ---------- */
-  $("#cases").innerHTML = (D.commercials || []).map((c) => {
+  const caseCard = (c) => {
     const frames = c.frames && c.frames.length ? c.frames : [{ hue: 0 }];
     const multi = frames.length > 1;
     return `
     <article class="case reveal">
       <div class="case__head"><h3 class="case__title">${esc(c.client)}</h3><span class="case__type">${esc(c.type)}</span></div>
-      <div class="case__media" data-video="${esc(c.video)}" data-orient="h">
+      <div class="case__media" data-video="${esc(c.video)}" data-mp4="${esc(c.mp4)}" data-poster="${esc(frames[0].thumb)}" data-orient="h" tabindex="0" role="button" aria-label="Play ${esc(c.client)}">
         <div class="case__slides">${frames.map((f) => `<div class="case__slide">${media(f.thumb, c.client, f.hue)}</div>`).join("")}</div>
         <span class="play">${ICONS.play}</span>
         ${multi ? `<button class="round-btn prev" aria-label="Previous frame">${ICONS.prev}</button><button class="round-btn next" aria-label="Next frame">${ICONS.next}</button>` : ""}
@@ -156,7 +158,9 @@
       <p class="case__desc">${esc(c.desc)}</p>
       <dl class="case__meta">${Object.entries(c.meta || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     </article>`;
-  }).join("");
+  };
+  $("#cases").innerHTML = (D.commercials || []).map(caseCard).join("");
+  if ($("#medicalCases")) $("#medicalCases").innerHTML = (D.medical || []).map(caseCard).join("");
 
   $$(".case__media").forEach((m) => {
     const slides = $(".case__slides", m);
@@ -174,7 +178,7 @@
       ${media(f.thumb, f.title, f.hue)}
       <div class="banner__overlay">
         <div><span class="banner__meta">${esc(f.meta)}</span><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p></div>
-        <button class="pill" data-video="${esc(f.video)}" data-orient="h">${ICONS.play} Watch film</button>
+        <button class="pill" data-video="${esc(f.video)}" data-mp4="${esc(f.mp4)}" data-poster="${esc(f.thumb)}" data-orient="h">${ICONS.play} Watch film</button>
       </div>
     </div>`).join("");
   const dots = $(".banner__dots", banner);
@@ -185,19 +189,33 @@
     $$(".banner__slide", banner).forEach((s, i) => s.classList.toggle("is-active", i === cur));
     $$("button", dots).forEach((d, i) => d.classList.toggle("is-active", i === cur));
   };
-  const auto = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), 7000); };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const auto = () => {
+    clearInterval(timer);
+    if (calm.matches) return;
+    // stays on the same film while its video is open
+    timer = setInterval(() => { if (!$("#lightbox").classList.contains("is-open")) show(cur + 1); }, 7000);
+  };
   $(".banner__prev", banner).onclick = () => { show(cur - 1); auto(); };
   $(".banner__next", banner).onclick = () => { show(cur + 1); auto(); };
   $$("button", dots).forEach((d, i) => (d.onclick = () => { show(i); auto(); }));
   banner.addEventListener("mouseenter", () => clearInterval(timer));
   banner.addEventListener("mouseleave", auto);
+  // phones: swipe left / right to change film
+  let sx = 0, sy = 0;
+  banner.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  banner.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (films.length < 2 || Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    show(cur + (dx < 0 ? 1 : -1)); auto();
+  }, { passive: true });
   if (films.length > 1) auto(); else $$(".round-btn, .banner__dots", banner).forEach((el) => (el.style.display = "none"));
 
   /* ---------- process ---------- */
   $("#processList").innerHTML = (D.process || []).map((s, i) => `
     <div class="step reveal">
       <span class="step__num">${String(i + 1).padStart(2, "0")}</span>
-      <div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>
+      <div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
     </div>`).join("");
 
   /* ---------- video lightbox ---------- */
@@ -211,20 +229,39 @@
       return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     if ((m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)))
       return `<iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-    return `<video src="${esc(url)}" controls autoplay playsinline></video>`;
+    return "";
+  };
+  const showEmbed = (url) => {
+    frame.classList.toggle("is-drive", /drive\.google\.com/.test(url));
+    frame.innerHTML = embed(url);
+  };
+  /* plain <video>: the phone's own player, starts on the first tap.
+     If the file can't be loaded, the original link is used instead. */
+  const showFile = (src, poster, fallback) => {
+    const v = document.createElement("video");
+    v.controls = v.autoplay = v.playsInline = true;
+    v.preload = "auto";
+    if (poster) v.poster = poster;
+    v.addEventListener("error", () => { if (v.isConnected && fallback && embed(fallback)) showEmbed(fallback); });
+    v.src = src;
+    frame.replaceChildren(v);
+    v.play().catch(() => {}); // blocked autoplay just leaves the play button
   };
   let clearTimer;
-  const openVideo = (url, orient) => {
+  const openVideo = (url, orient, mp4, poster) => {
     clearTimeout(clearTimer);
+    frame.classList.remove("is-drive");
     frame.classList.toggle("is-vertical", orient === "v");
-    frame.innerHTML = url
-      ? embed(url)
-      : `<div class="lightbox__msg"><p>This video is coming soon.</p></div>`;
+    if (mp4) showFile(mp4, poster, url);
+    else if (url && embed(url)) showEmbed(url);
+    else if (url) showFile(url, poster);
+    else frame.innerHTML = `<div class="lightbox__msg"><p>This video is coming soon.</p></div>`;
     lb.classList.add("is-open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   };
   const closeVideo = () => {
+    $("video", frame)?.pause();
     lb.classList.remove("is-open");
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -235,11 +272,11 @@
     if (!t) return;
     e.preventDefault();
     const url = t.dataset.videoKey ? D[t.dataset.videoKey] : t.dataset.video;
-    openVideo(url || "", t.dataset.orient);
+    openVideo(url || "", t.dataset.orient, t.dataset.mp4, t.dataset.poster);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeVideo();
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".vcard")) { e.preventDefault(); e.target.click(); }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".vcard, .case__media")) { e.preventDefault(); e.target.click(); }
   });
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox__close")) closeVideo(); });
 
@@ -249,8 +286,19 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  $("#burger").onclick = () => document.body.classList.toggle("menu-open");
-  $$("#navLinks a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+  const burger = $("#burger");
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  burger.onclick = () => setMenu(!document.body.classList.contains("menu-open"));
+  $$("#navLinks a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  // tap outside the menu, or press Escape, to close it
+  document.addEventListener("click", (e) => { if (!e.target.closest("#nav")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); burger.focus(); }
+  });
 
   const links = $$("#navLinks a");
   const spy = new IntersectionObserver((entries) => {

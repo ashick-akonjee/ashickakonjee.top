@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ashick Akonjee | AI Commercials, 2D AI Animation &amp; Long-form Content</title>
-  <meta name="description" content="AI commercial and TVC creator in Dhaka, Bangladesh. Ashick Akonjee makes AI TV commercials, product ads, 2D AI animation, medical explainer videos and long-form YouTube and podcast content for brands like Banglalink, Glitter and Kidstar.">
-  <meta name="theme-color" content="#0e0c0b">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
-  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Ashick Akonjee | AI Commercials | AI Medical Animation | AI Long Form Video</title>
+  <meta name="description" content="AI commercial and TVC creator in Dhaka, Bangladesh. Ashick Akonjee makes AI TV commercials, product ads, AI medical animation and long-form YouTube and podcast videos for brands like Banglalink, Glitter and Kidstar.">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Google Search Console: keep this, or the site loses its verification -->
+  <meta name="google-site-verification" content="0atT6HjdtTb6zHa4flPpgCWsKMRKvtZsuisRRw6gno8">
+  <link rel="canonical" href="https://www.ashickakonjee.top/">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/icons/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2">
 
   <!-- Link preview on WhatsApp, LinkedIn, Facebook, X.
-       After publishing, change og:image / og:url to your full live address,
-       e.g. https://ashickakonjee.com/assets/og-image.jpg -->
+       These need the full live address; update them if the domain changes. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ashick Akonjee | AI Commercials, 2D AI Animation &amp; Long-form Content">
-  <meta property="og:description" content="AI commercials, TVCs, 2D AI animation and long-form content, made with generative AI in Dhaka. Have a look at my work.">
-  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:site_name" content="Ashick Akonjee">
+  <meta property="og:url" content="https://www.ashickakonjee.top/">
+  <meta property="og:title" content="Ashick Akonjee | AI Commercials | AI Medical Animation | AI Long Form Video">
+  <meta property="og:description" content="AI commercials, AI medical animation and AI long form video, made with generative AI in Dhaka. Have a look at my work.">
+  <meta property="og:image" content="https://www.ashickakonjee.top/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ashick Akonjee portfolio">
@@ -25,6 +29,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Site name for Google Search -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite", "name": "Ashick Akonjee", "alternateName": "ashickakonjee.top", "url": "https://www.ashickakonjee.top/" }
+  </script>
 </head>
 <body>
 
@@ -35,13 +43,13 @@
       <nav class="nav__links" id="navLinks">
         <a href="#about">About</a>
         <a href="#commercials">AI Commercials</a>
-        <a href="#animation">2D AI Animation</a>
+        <a href="#animation">AI Medical Animation</a>
         <a href="#longform">Long-form</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="socials" data-socials></div>
-      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     </div>
   </header>
 
@@ -58,8 +66,8 @@
 
       <div class="hero__title">
         <div class="hero__word" aria-hidden="true"><span>PORTF</span><span>OLIO</span></div>
-        <h1 class="hero__sign"><span data-bind="name">Ashick Akonjee</span><span class="sr-only">: AI Commercials, 2D AI Animation &amp; Long-form Content</span></h1>
-        <p class="hero__sub" data-bind="role">ai commercials | 2D ai animation | long-form content</p>
+        <h1 class="hero__sign"><span data-bind="name">Ashick Akonjee</span><span class="sr-only">: AI Commercials, AI Medical Animation &amp; AI Long Form Video</span></h1>
+        <p class="hero__sub" id="heroRole">AI commercials | AI medical animation | AI long form video</p>
         <button class="pill hero__reel" data-video-key="showreel" data-orient="h">
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Watch showreel
         </button>
@@ -85,7 +93,7 @@
         <div class="about__grid">
           <div class="about__head">
             <p class="about__kicker reveal" data-bind="headline"></p>
-            <h2 class="display reveal">About the<br>Creator</h2>
+            <h2 class="display reveal">About the Creator</h2>
           </div>
 
           <div class="about__text">
@@ -105,18 +113,19 @@
     <!-- ============ AI COMMERCIALS (case first, then the TVC rows) ============ -->
     <section class="section section--grey" id="commercials">
       <div class="wrap">
-        <div class="sec-head sec-head--right reveal"><h2 class="display">AI<br>commercials</h2></div>
+        <div class="sec-head reveal"><h2 class="display">AI commercials</h2></div>
         <div class="cases" id="cases"></div>
         <div class="groups-after-cases" id="tvcGroups"></div>
       </div>
       <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
     </section>
 
-    <!-- ============ 2D AI ANIMATION ============ -->
+    <!-- ============ AI MEDICAL ANIMATION (featured YouTube videos first, then the carousel rows) ============ -->
     <section class="section" id="animation">
       <div class="wrap">
-        <div class="sec-head reveal"><h2 class="display">2D AI<br>animation</h2></div>
-        <div id="animationGroups"></div>
+        <div class="sec-head reveal"><h2 class="display">AI medical animation</h2></div>
+        <div class="cases" id="medicalCases"></div>
+        <div class="groups-after-cases" id="animationGroups"></div>
       </div>
       <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
     </section>
@@ -124,7 +133,7 @@
     <!-- ============ LONG-FORM ============ -->
     <section class="section section--grey" id="longform">
       <div class="wrap">
-        <div class="sec-head sec-head--right reveal"><h2 class="display">Long-form<br>productions</h2></div>
+        <div class="sec-head reveal"><h2 class="display">Long-form productions</h2></div>
         <div class="banner reveal" id="banner">
           <div class="banner__slides"></div>
           <button class="round-btn banner__prev" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -138,8 +147,8 @@
     <!-- ============ PROCESS ============ -->
     <section class="section" id="process">
       <div class="wrap">
-        <div class="sec-head sec-head--stack reveal">
-          <h2 class="display">How I<br>work</h2>
+        <div class="sec-head reveal">
+          <h2 class="display">How I work</h2>
           <p class="sec-intro" data-bind="processIntro"></p>
         </div>
         <div class="process" id="processList"></div>
@@ -176,7 +185,7 @@
       <nav class="nav__links footer__links">
         <a href="#about">About</a>
         <a href="#commercials">AI Commercials</a>
-        <a href="#animation">2D AI Animation</a>
+        <a href="#animation">AI Medical Animation</a>
         <a href="#longform">Long-form</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
