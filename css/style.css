@@ -98,15 +98,21 @@ body.menu-open .burger span:nth-child(2) { top: 23px; transform: rotate(-45deg);
 
 /* ---------- HERO ---------- */
 .hero {
+  --hero-h: max(640px, 100vh);
+  /* --photo: width of the whole cut-out (the person fills 20% to 86% of it).
+     --side: the same free space left of the person and right of the text,
+     so the two sit closer together instead of at the screen edges */
+  --photo: min(.852 * (var(--hero-h) - var(--nav-h) - 24px), 50vw, 720px);
+  --side: max(var(--pad), .3 * (100vw - .662 * var(--photo) - min(48.1vw, 943px)));
   position: relative;
-  height: max(640px, 100vh);
+  height: var(--hero-h);
   padding-top: var(--nav-h);
   overflow: hidden;
   background: radial-gradient(120% 95% at 72% 42%, #f6f6f6 0%, #dedede 52%, #c6c6c6 100%);
 }
 .hero__media {
-  position: absolute; left: -2.5vw; bottom: 0;
-  width: min(50vw, 720px); height: calc(100% - var(--nav-h) - 24px);
+  position: absolute; left: calc(var(--side) - .201 * var(--photo)); bottom: 0;
+  width: var(--photo); height: calc(100% - var(--nav-h) - 24px);
   background: transparent;
   overflow: visible;
 }
@@ -123,7 +129,7 @@ body.menu-open .burger span:nth-child(2) { top: 23px; transform: rotate(-45deg);
 .hero__media.is-empty::before { display: none; }
 
 .hero__title {
-  position: absolute; right: var(--pad); top: 54%;
+  position: absolute; right: var(--side); top: 54%;
   transform: translateY(-50%);
   text-align: right;
   display: flex; flex-direction: column; align-items: flex-end;
@@ -596,14 +602,16 @@ body.modal-open { overflow: hidden; }
 /* phones + tablets in portrait: photo on top, title stacked underneath */
 @media (max-width: 960px) {
   /* svh = the part really visible while the phone's address bar is showing */
-  .hero { height: max(560px, 100vh); height: max(560px, 100svh); }
-  .hero__media { left: 0; width: 100%; height: 66%; bottom: 24%; -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent); mask-image: linear-gradient(180deg, #000 75%, transparent); }
+  /* --title-h: PORTFOLIO + name + tagline. The photo gets the space above it, so the shoes end where PORTFOLIO starts */
+  .hero { --hero-h: max(560px, 100vh); --side: var(--pad); --title-h: min(36vw, 290px); --photo-h: calc((var(--hero-h) - var(--nav-h) - 36px - var(--title-h)) / .9); }
+  @supports (height: 100svh) { .hero { --hero-h: max(560px, 100svh); } }
+  .hero__media { left: -15vw; width: 125vw; top: calc(var(--nav-h) + 12px); bottom: auto; height: var(--photo-h); -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 92%); mask-image: linear-gradient(180deg, #000 80%, transparent 92%); }
   .hero__media img { object-position: center bottom; }
-  /* bottom leaves room for the floating contact button */
-  .hero__title { top: auto; bottom: calc(6% + 52px); transform: none; left: var(--pad); }
+  /* tagline on the left, so it can sit beside the floating contact button */
+  .hero__title { top: auto; bottom: 24px; transform: none; left: var(--pad); }
   .hero__media.is-empty::after { display: none; }
   .hero__word { font-size: clamp(56px, 18vw, 140px); }
-  .hero__sub { font-size: clamp(14px, 3.75vw, 22px); letter-spacing: .02em; text-wrap: balance; }
+  .hero__sub { font-size: clamp(14px, 3.75vw, 22px); letter-spacing: .02em; text-wrap: balance; align-self: flex-start; text-align: left; }
   /* darker backdrop here, so no cut-out outline: the name sits just below PORTFOLIO */
   .hero__sign { font-size: clamp(50px, 14vw, 100px); margin: -.28em -.12em -.12em 0; -webkit-text-stroke: 0; }
 }
@@ -611,19 +619,21 @@ body.modal-open { overflow: hidden; }
 /* phones held sideways: photo left, title right, like the desktop */
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 500px) {
   :root { --nav-h: 64px; }
-  .hero { height: max(300px, 100vh); height: max(300px, 100svh); }
-  .hero__media { width: 44%; height: calc(100% - var(--nav-h) - 10px); bottom: 0; -webkit-mask-image: none; mask-image: none; }
+  .hero { --hero-h: max(300px, 100vh); }
+  @supports (height: 100svh) { .hero { --hero-h: max(300px, 100svh); } }
+  .hero__media { left: 0; top: auto; width: 44%; height: calc(100% - var(--nav-h) - 10px); bottom: 0; -webkit-mask-image: none; mask-image: none; }
   .hero__title { top: 54%; bottom: auto; left: auto; transform: translateY(-50%); }
   .hero__word { font-size: 9.6vw; }
   .hero__sign { font-size: 7.4vw; }
-  .hero__sub { font-size: 15px; }
+  .hero__sub { font-size: 15px; align-self: flex-end; text-align: right; }
   .nav .nav__links { font-size: 20px; }
   .nav .nav__links a { padding: 8px 0; }
 }
 
 /* phones: two services on the first line, the third on its own line */
 @media (max-width: 640px) {
-  .hero__sub { font-size: clamp(14px, 4.1vw, 18px); line-height: 1.45; }
+  .hero { --title-h: 42vw; }
+  .hero__sub { font-size: clamp(13px, 4.1vw, 18px); line-height: 1.45; }
   .hero__sub span:nth-of-type(3) { display: block; }
   .hero__sub i:nth-of-type(2) { display: none; }
 }
