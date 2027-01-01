@@ -93,10 +93,10 @@ window.PORTFOLIO = {
       group: "Product TVC",
       items: [
         {
-          title: "Staysafe · Dance Practice", tag: "Product TVC", format: "h", hue: 290,
-          thumb: "assets/thumbs/staysafe-dance-practice.jpg",
+          title: "Glitter Antibacterial · Robot Wife", tag: "Product TVC · Vertical", format: "v", hue: 140,
+          thumb: "assets/thumbs/glitter-robot-wife.jpg",
           preview: "",
-          video: "https://drive.google.com/file/d/1PzyHsga1rVaLrGDS7SBP1aatwcBMtqYp/view?usp=drive_link"
+          video: "https://youtu.be/GKtGjokXD5o"
         },
         {
           title: "Activo Energy · Football", tag: "Product TVC", format: "h", hue: 200,
@@ -105,10 +105,10 @@ window.PORTFOLIO = {
           video: "https://youtu.be/MRRjzeLzOZY"
         },
         {
-          title: "Glitter Antibacterial · Robot Wife", tag: "Product TVC · Vertical", format: "v", hue: 140,
-          thumb: "assets/thumbs/glitter-robot-wife.jpg",
+          title: "Staysafe · Dance Practice", tag: "Product TVC", format: "h", hue: 290,
+          thumb: "assets/thumbs/staysafe-dance-practice.jpg",
           preview: "",
-          video: "https://youtu.be/GKtGjokXD5o"
+          video: "https://drive.google.com/file/d/1PzyHsga1rVaLrGDS7SBP1aatwcBMtqYp/view?usp=drive_link"
         },
         {
           title: "Glitter Antibacterial · Durga Puja", tag: "Festive TVC", format: "h", hue: 30,
