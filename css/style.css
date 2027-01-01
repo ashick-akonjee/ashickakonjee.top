@@ -14,7 +14,7 @@
   --radius: 16px;
   --pad: clamp(20px, 4vw, 56px);
   --maxw: 1320px;
-  --nav-h: 68px;
+  --nav-h: 82px;
   --sans: "Jost", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --script: "Mrs Saint Delafield", "Brush Script MT", cursive;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -72,8 +72,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 }
 .nav.is-scrolled { box-shadow: 0 1px 0 rgba(0, 0, 0, .08); }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--nav-h); }
-.logo { font-family: var(--script); font-size: 36px; line-height: 1; white-space: nowrap; padding-top: 6px; }
-.nav__links { display: flex; gap: clamp(16px, 2.4vw, 38px); font-size: 15px; font-weight: 400; }
+.logo { font-family: var(--script); font-size: 43px; line-height: 1; white-space: nowrap; padding-top: 7px; }
+.nav__links { display: flex; gap: clamp(19px, 2.9vw, 46px); font-size: 18px; font-weight: 400; }
 .nav__links a { position: relative; white-space: nowrap; }
 .nav__links a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
@@ -81,20 +81,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 }
 .nav__links a:hover::after, .nav__links a.is-active::after { transform: scaleX(1); }
 
-.socials { display: flex; gap: 10px; }
+.socials { display: flex; gap: 14px; }
 .socials a {
-  width: 32px; height: 32px; border: 1.5px solid currentColor; border-radius: 50%;
+  width: 45px; height: 45px; border: 1.5px solid currentColor; border-radius: 50%;
   display: grid; place-items: center; transition: background .25s, color .25s;
 }
 .socials a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-.socials svg { width: 15px; height: 15px; }
+.socials svg { width: 21px; height: 21px; }
 
-.burger { display: none; width: 40px; height: 40px; position: relative; }
-.burger span { position: absolute; left: 9px; right: 9px; height: 1.5px; background: var(--ink); transition: transform .3s, top .3s; }
-.burger span:nth-child(1) { top: 15px; }
-.burger span:nth-child(2) { top: 24px; }
-body.menu-open .burger span:nth-child(1) { top: 19px; transform: rotate(45deg); }
-body.menu-open .burger span:nth-child(2) { top: 19px; transform: rotate(-45deg); }
+.burger { display: none; width: 48px; height: 48px; position: relative; }
+.burger span { position: absolute; left: 11px; right: 11px; height: 1.8px; background: var(--ink); transition: transform .3s, top .3s; }
+.burger span:nth-child(1) { top: 18px; }
+.burger span:nth-child(2) { top: 29px; }
+body.menu-open .burger span:nth-child(1) { top: 23px; transform: rotate(45deg); }
+body.menu-open .burger span:nth-child(2) { top: 23px; transform: rotate(-45deg); }
 
 /* ---------- HERO ---------- */
 .hero {
@@ -552,12 +552,17 @@ body.modal-open { overflow: hidden; }
   .step { min-height: 230px; }
 }
 
+/* small laptops / landscape tablets: tighter menu text so the larger bar and icons still fit on one line */
+@media (min-width: 961px) and (max-width: 1080px) {
+  .nav__links { font-size: 16px; gap: 16px; }
+}
+
 @media (max-width: 960px) {
   .burger { display: block; }
   .nav .socials { display: none; }
   .nav .nav__links {
     position: fixed; inset: var(--nav-h) 0 auto; flex-direction: column; gap: 0;
-    background: #fff; padding: 8px var(--pad) 28px; font-size: 22px; font-weight: 300;
+    background: #fff; padding: 8px var(--pad) 28px; font-size: 26px; font-weight: 300;
     transform: translateY(-12px); opacity: 0; visibility: hidden; transition: .3s;
     box-shadow: 0 20px 30px rgba(0, 0, 0, .08);
   }
