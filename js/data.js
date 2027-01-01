@@ -96,50 +96,49 @@ window.PORTFOLIO = {
           title: "Staysafe · Dance Practice", tag: "Product TVC", format: "h", hue: 290,
           thumb: "assets/thumbs/staysafe-dance-practice.jpg",
           preview: "",
-          mp4: "assets/videos/staysafe-dance-practice.mp4",
           video: "https://drive.google.com/file/d/1PzyHsga1rVaLrGDS7SBP1aatwcBMtqYp/view?usp=drive_link"
         },
         {
           title: "Activo Energy · Football", tag: "Product TVC", format: "h", hue: 200,
           thumb: "assets/thumbs/activo-energy-football.jpg",
           preview: "",
-          mp4: "assets/videos/activo-energy-football.mp4",
-          video: "https://drive.google.com/file/d/1QOy2-i8xGhCj5vwQteneeUVO-v_p57jK/view?usp=drive_link"
+          video: "https://youtu.be/MRRjzeLzOZY"
         },
         {
           title: "Glitter Antibacterial · Robot Wife", tag: "Product TVC · Vertical", format: "v", hue: 140,
           thumb: "assets/thumbs/glitter-robot-wife.jpg",
           preview: "",
-          mp4: "assets/videos/glitter-robot-wife.mp4",
-          video: "https://drive.google.com/file/d/1_3fsiFj1_mtvjE74v_XttuilEaKpGkOo/view?usp=drive_link"
+          video: "https://youtu.be/GKtGjokXD5o"
         },
         {
           title: "Glitter Antibacterial · Durga Puja", tag: "Festive TVC", format: "h", hue: 30,
           thumb: "assets/thumbs/glitter-durga-puja.jpg",
           preview: "",
-          mp4: "assets/videos/glitter-durga-puja.mp4",
-          video: "https://drive.google.com/file/d/1FMtrkyVtYaLHFJyPiF0ez6AYgCbWRRVr/view?usp=drive_link"
+          video: "https://youtu.be/nHlBr3na5-E"
         },
         {
           title: "Staysafe · Office Presentation", tag: "Product TVC", format: "h", hue: 290,
           thumb: "assets/thumbs/staysafe-office-presentation.jpg",
           preview: "",
-          mp4: "assets/videos/staysafe-office-presentation.mp4",
           video: "https://drive.google.com/file/d/1aNpuJfIKY_2xvqL1oqAaUt6QA0EibLxe/view?usp=drive_link"
         },
         {
           title: "Kidstar Baby Diaper · Desert to Sea", tag: "Product TVC · Vertical", format: "v", hue: 36,
           thumb: "assets/thumbs/kidstar-desert-to-sea.jpg",
           preview: "",
-          mp4: "assets/videos/kidstar-desert-to-sea.mp4",
           video: "https://drive.google.com/file/d/1F8hagdUrSKy4diBlO7JlErrrHRvsoA--/view?usp=drive_link"
         },
         {
           title: "Kidstar Baby Diaper · Baby Race", tag: "Product TVC", format: "h", hue: 36,
           thumb: "assets/thumbs/kidstar-baby-race.jpg",
           preview: "",
-          mp4: "assets/videos/kidstar-baby-race.mp4",
-          video: "https://drive.google.com/file/d/1dcMcQ1MPzLQXxhUs8w84ILX8KTH9qQ1v/view?usp=drive_link"
+          video: "https://youtu.be/OYIfVkyrIJA"
+        },
+        {
+          title: "ACI Fertilizer · Rapid", tag: "Product TVC", format: "h", hue: 100,
+          thumb: "assets/thumbs/aci-fertilizer-rapid.jpg",
+          preview: "",
+          video: "https://youtu.be/yGreDIgr5dA"
         }
       ]
     },
@@ -150,15 +149,13 @@ window.PORTFOLIO = {
           title: "Kidstar · Aladdin", tag: "Animated TVC", format: "h", hue: 36,
           thumb: "assets/thumbs/kidstar-aladdin.jpg",
           preview: "",
-          mp4: "assets/videos/kidstar-aladdin.mp4",
-          video: "https://drive.google.com/file/d/1AdcT5gL4AP-IVrujMFN7tRfW4Ib-fXz9/view?usp=sharing"
+          video: "https://youtu.be/gw3gpUh4_CU"
         },
         {
           title: "Glitter Antibacterial · Kitchen Courtroom", tag: "Animated TVC", format: "h", hue: 140,
           thumb: "assets/thumbs/glitter-kitchen-courtroom.jpg",
           preview: "",
-          mp4: "assets/videos/glitter-kitchen-courtroom.mp4",
-          video: "https://drive.google.com/file/d/1N5NQscvma8I3ODNB6McIDOOw0gCrK12v/view?usp=drive_link"
+          video: "https://youtu.be/XSi4lr1Y1RE"
         }
       ]
     }
@@ -191,35 +188,27 @@ window.PORTFOLIO = {
       items: [
         { title: "Skin Care Products", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-skin-care-products.jpg", preview: "",
-          mp4: "assets/videos/medical-skin-care-products.mp4",
           video: "https://drive.google.com/file/d/1wumzvLeQdoRFWq5CySbur2CXPtJzGbz9/view?usp=sharing" },
         { title: "Children Skin Care", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-children-skin-care.jpg", preview: "",
-          mp4: "assets/videos/medical-children-skin-care.mp4",
           video: "https://drive.google.com/file/d/1AA6PMR7Cw3dg3-HRqa0GFXAIZmv-y1UW/view?usp=sharing" },
         { title: "Men's Skin Care", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-mens-skin-care.jpg", preview: "",
-          mp4: "assets/videos/medical-mens-skin-care.mp4",
           video: "https://drive.google.com/file/d/1y0n99DzE5UrmpVloXLjmxgOYeVq8NHT9/view?usp=sharing" },
         { title: "Women's Skin Care", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-womens-skin-care.jpg", preview: "",
-          mp4: "assets/videos/medical-womens-skin-care.mp4",
           video: "https://drive.google.com/file/d/1zoWyyo1U-XysxU1rf2WcpBI6vSoerrXk/view?usp=sharing" },
         { title: "Nail Care", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-nail-care.jpg", preview: "",
-          mp4: "assets/videos/medical-nail-care.mp4",
           video: "https://drive.google.com/file/d/1S2HFNa5R8arBaJlOBZaxmCxWs8ebxecB/view?usp=sharing" },
         { title: "Skin Pigmentation", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-skin-pigmentation.jpg", preview: "",
-          mp4: "assets/videos/medical-skin-pigmentation.mp4",
           video: "https://drive.google.com/file/d/1wVWx_329SYteOHR_V4QX0GTIuh8sFvCV/view?usp=sharing" },
         { title: "White Skin: Causes & Treatment", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-white-skin.jpg", preview: "",
-          mp4: "assets/videos/medical-white-skin.mp4",
           video: "https://drive.google.com/file/d/1XvD5aWNyWbjP63YrWri0bzgTVc1oojX7/view?usp=sharing" },
         { title: "Sunscreen · Patient Education", tag: "Medical animation", format: "h", hue: 200,
           thumb: "assets/thumbs/medical-sunscreen.jpg", preview: "",
-          mp4: "assets/videos/medical-sunscreen.mp4",
           video: "https://drive.google.com/file/d/1qO79Z-02hBNnHrF3fYd60qsI60_ug72S/view?usp=sharing" }
       ]
     }
@@ -233,8 +222,7 @@ window.PORTFOLIO = {
       desc: "A speedboat heads out to the deep sea, and the phone still finds St. Martin's Island. A teaser for Starlink coming to Banglalink.",
       meta: { Brand: "Banglalink", Film: "Asche Starlink", Format: "16:9 TVC" },
       frames: [{ thumb: "assets/thumbs/banglalink-asche-starlink.jpg", hue: 200 }],
-      mp4: "assets/videos/banglalink-asche-starlink.mp4",
-      video: "https://drive.google.com/file/d/18d_KvqFRnC2ILz6MiEiI--I7GZ2RmnBt/view?usp=sharing"
+      video: "https://youtu.be/iM9xNe1u1is"
     },
     {
       client: "Banglalink · Connected Thakun",
@@ -242,8 +230,7 @@ window.PORTFOLIO = {
       desc: "A hiker loses signal on a hill trail in Bandarban. Then Starlink connects and the map comes back.",
       meta: { Brand: "Banglalink", Film: "Connected Thakun", Format: "16:9 TVC" },
       frames: [{ thumb: "assets/thumbs/banglalink-connected-thakun.jpg", hue: 200 }],
-      mp4: "assets/videos/banglalink-connected-thakun.mp4",
-      video: "https://drive.google.com/file/d/1vNArJ4wP6J4JGR_glcs25KCJ9V1EwOZj/view?usp=sharing"
+      video: "https://youtu.be/Bw1eHOlmQPg"
     },
     {
       client: "Banglalink × Starlink",
@@ -251,8 +238,7 @@ window.PORTFOLIO = {
       desc: "A commercial for Banglalink's Starlink internet service. The film opens over a village under floodwater.",
       meta: { Brand: "Banglalink", Film: "Flood", Format: "16:9 TVC" },
       frames: [{ thumb: "assets/thumbs/banglalink-starlink-flood.jpg", hue: 200 }],
-      mp4: "assets/videos/banglalink-starlink-flood.mp4",
-      video: "https://drive.google.com/file/d/1Vw6gJf6-6RcA8840VmANzfGIvs_67ODo/view?usp=drive_link"
+      video: "https://youtu.be/V92-4h3Kbpw"
     }
   ],
 
@@ -263,7 +249,6 @@ window.PORTFOLIO = {
       meta: "AI video · YouTube",
       desc: "A tribute to the rock legends of the 1960s, told through photoreal AI scenes in one full-length film.",
       thumb: "assets/thumbs/longform-60s-rockstars.jpg", hue: 210,
-      mp4: "assets/videos/longform-60s-rockstars.mp4",
       video: "https://drive.google.com/file/d/1JR5prj-kgs7KiG5J3CnplsM6Q_cGyP_p/view?usp=drive_link"
     },
     {
@@ -278,7 +263,6 @@ window.PORTFOLIO = {
       meta: "AI podcast · Episode 4",
       desc: "A full episode of a medical mystery podcast, with AI visuals, a natural voiceover and an edit that keeps the story moving.",
       thumb: "assets/thumbs/longform-medical-mystery-ep04.jpg", hue: 30,
-      mp4: "assets/videos/longform-medical-mystery-ep04.mp4",
       video: "https://drive.google.com/file/d/1QnZlvdCBkHirRWEUMzXVbXGbA8FNQVIS/view?usp=drive_link"
     },
     {
@@ -286,7 +270,6 @@ window.PORTFOLIO = {
       meta: "AI podcast · Episode 8",
       desc: "Another episode from the same series. The characters stay consistent from the first symptom all the way to recovery.",
       thumb: "assets/thumbs/longform-medical-mystery-ep08.jpg", hue: 200,
-      mp4: "assets/videos/longform-medical-mystery-ep08.mp4",
       video: "https://drive.google.com/file/d/1wFD5xxyjnFJ1437vPCucpucLLReLsyU1/view?usp=drive_link"
     }
   ],
