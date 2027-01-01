@@ -35,13 +35,16 @@ window.PORTFOLIO = {
   },
 
   about: [
-    "I'm Ashick, an AI commercial and TVC creator based in Dhaka. I make product ads, TV commercials and social campaigns with generative AI, along with long-form videos for YouTube and podcasts.",
+    "I'm Ashick, an AI video creator based in Dhaka. My focus is AI commercials and AI medical animation. I make TVCs, product ads and social campaigns for brands, and animated videos that explain health topics to patients.",
+    "I've been making AI videos for the last year and a half. For the past year, I've been creating AI commercials at a Bangladeshi ad agency. I also make long-form videos for YouTube and podcasts.",
     "I handle each project from start to finish. I write the prompts, design the key frames, turn them into moving shots, add the English or Bengali voiceover and cut the final edit myself. You work with one person the whole way through.",
-    "Before AI video, I spent more than six years in operations. That's where I learned to hit deadlines, care about the small details and keep clients in the loop, and I still work that way today."
+    "I graduated in Computer Science from Southeast University in 2016. Before AI video, I spent six and a half years in 2D graphic design and sales operations at a US-based company that sells customized products. That's where I learned to hit deadlines, care about the small details and keep clients in the loop, and I still work that way today."
   ],
 
   facts: [
     { label: "Based in", value: "Dhaka, Bangladesh" },
+    { label: "Focus", value: "AI commercials, AI medical animation" },
+    { label: "Education", value: "Computer Science, Southeast University (2016)" },
     { label: "Honour", value: "Best Photography Award, Southeast University (2015)" }
   ],
 
